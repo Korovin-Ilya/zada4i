@@ -1,0 +1,43 @@
+from datetime import date
+
+class Person:
+    def __init__(self, surname, birth_date):
+        self.surname = surname
+        self.birth_date = birth_date
+
+    def info(self):
+        return f'Фамилия: {self.surname}, Дата рождения: {self.birth_date}'
+
+    def age(self):
+        today = date.today()
+        return today.year - self.birth_date.year - ((today.month, today.day) < (self.birth_date.month, self.birth_date.day))
+
+
+class Applicant(Person):
+    def __init__(self, surname, birth_date, faculty):
+        super().__init__(surname, birth_date)
+        self.faculty = faculty
+
+    def info(self):
+        return f'{super().info()}, Факультет: {self.faculty}'
+
+
+class Student(Person):
+    def __init__(self, surname, birth_date, faculty, course):
+        super().__init__(surname, birth_date)
+        self.faculty = faculty
+        self.course = course
+
+    def info(self):
+        return f'{super().info()}, Факультет: {self.faculty}, Курс: {self.course}'
+
+
+class Teacher(Person):
+    def __init__(self, surname, birth_date, faculty, position, experience):
+        super().__init__(surname, birth_date)
+        self.faculty = faculty
+        self.position = position
+        self.experience = experience
+
+    def info(self):
+        return f'{super().info()}, Факультет: {self.faculty}, Должность: {self.position}, Стаж: {self.experience}'

@@ -1,0 +1,22 @@
+class Talking:
+    def __init__(self, name):
+        self.name = name
+        self.yes_count = 0
+        self.no_count = 0
+        self.answer_yes = True
+
+    def to_answer(self):
+        if self.answer_yes:
+            self.answer_yes = False
+            self.yes_count += 1
+            return 'moore-moore'
+        else:
+            self.answer_yes = True
+            self.no_count += 1
+            return 'meow-meow'
+
+    def number_yes(self):
+        return self.yes_count
+
+    def number_no(self):
+        return self.no_count

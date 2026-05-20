@@ -1,0 +1,13 @@
+import datetime
+
+
+class Post:
+    def __init__(self, author, text):
+        self.author = author
+        self.text = text
+        self.time = datetime.datetime.now()
+        self.likes = 0
+        self.comments = []
+
+    def add_like(self):
+        self.likes += 1

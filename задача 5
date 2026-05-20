@@ -1,0 +1,24 @@
+import math
+
+
+class RightTriangle:
+    def __init__(self, leg1, leg2):
+        self.leg1 = leg1
+        self.leg2 = leg2
+
+    def scale(self, percent):
+        self.leg1 *= (1 + percent / 100)
+        self.leg2 *= (1 + percent / 100)
+
+    def circumscribed_radius(self):
+        hypotenuse = math.sqrt(self.leg1 ** 2 + self.leg2 ** 2)
+        return hypotenuse / 2
+
+    def perimeter(self):
+        hypotenuse = math.sqrt(self.leg1 ** 2 + self.leg2 ** 2)
+        return self.leg1 + self.leg2 + hypotenuse
+
+    def angles(self):
+        angle1 = math.degrees(math.atan(self.leg1 / self.leg2))
+        angle2 = 90 - angle1
+        return angle1, angle2, 90

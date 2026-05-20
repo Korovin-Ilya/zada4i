@@ -1,0 +1,47 @@
+class Bus:
+    def __init__(self, speed, capacity, max_speed):
+        self.speed = speed
+        self.capacity = capacity
+        self.max_speed = max_speed
+        self.passengers = []
+        self.seats = {}
+
+    def __str__(self):
+        return f'Скорость: {self.speed}, Пассажиры: {self.passengers}, Свободных мест: {self.has_empty_seats()}'
+
+    def has_empty_seats(self):
+        return len(self.passengers) < self.capacity
+
+    def board(self, *names):
+        for name in names:
+            if self.has_empty_seats():
+                self.passengers.append(name)
+                seat = len(self.passengers)
+                self.seats[name] = seat
+            else:
+                print(f'Нет свободных мест для {name}')
+
+    def alight(self, *names):
+        for name in names:
+            if name in self.passengers:
+                self.passengers.remove(name)
+                del self.seats[name]
+            else:
+                print(f'{name} не в автобусе')
+
+    def increase_speed(self, value):
+        self.speed = min(self.speed + value, self.max_speed)
+
+    def decrease_speed(self, value):
+        self.speed = max(self.speed - value, 0)
+
+    def __contains__(self, name):
+        return name in self.passengers
+
+    def __iadd__(self, name):
+        self.board(name)
+        return self
+
+    def __isub__(self, name):
+        self.alight(name)
+        return self

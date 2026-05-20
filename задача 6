@@ -1,0 +1,41 @@
+class TArray:
+    def __init__(self, size=0, elements=None):
+        if elements is None:
+            self.size = size
+            self.elements = [0] * size
+        else:
+            self.size = len(elements)
+            self.elements = elements.copy()
+
+    def __str__(self):
+        return ' '.join(str(x) for x in self.elements)
+
+    def input_data(self):
+        self.size = int(input('Введите количество элементов: '))
+        self.elements = []
+        for i in range(self.size):
+            self.elements.append(int(input(f'Элемент {i + 1}: ')))
+
+    def output_data(self):
+        print(self)
+
+    def max_element(self):
+        return max(self.elements)
+
+    def min_element(self):
+        return min(self.elements)
+
+    def sort_array(self):
+        self.elements.sort()
+
+    def sum_elements(self):
+        return sum(self.elements)
+
+    def __add__(self, value):
+        new_elements = self.elements.copy()
+        new_elements.append(value)
+        return TArray(self.size + 1, new_elements)
+
+    def __mul__(self, number):
+        new_elements = [x * number for x in self.elements]
+        return TArray(self.size, new_elements)

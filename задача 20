@@ -1,0 +1,33 @@
+class Client:
+    def __init__(self, code, fio, date, amount, percent):
+        self.code = code
+        self.fio = fio
+        self.date = date
+        self.amount = amount
+        self.percent = percent
+
+    def __str__(self):
+        return f'Код: {self.code}, ФИО: {self.fio}, Дата: {self.date}, Вклад: {self.amount}, Процент: {self.percent}'
+
+
+class Bank:
+    def __init__(self):
+        self.clientBase = []
+
+    def addClient(self, client):
+        self.clientBase.append(client)
+
+    def showByMoney(self, money):
+        for client in self.clientBase:
+            if client.amount > money:
+                print(client)
+
+    def showByCode(self, code):
+        for client in self.clientBase:
+            if client.code == code:
+                print(client)
+
+    def showByProc(self, proc):
+        for client in self.clientBase:
+            if client.percent > proc:
+                print(client)

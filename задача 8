@@ -1,0 +1,24 @@
+class Snow:
+    def __init__(self, count):
+        self.count = count
+
+    def __add__(self, n):
+        return Snow(self.count + n)
+
+    def __sub__(self, n):
+        return Snow(self.count - n)
+
+    def __mul__(self, n):
+        return Snow(self.count * n)
+
+    def __truediv__(self, n):
+        return Snow(self.count // n)
+
+    def makeSnow(self, row_length):
+        rows = self.count // row_length
+        result = ''
+        for i in range(rows):
+            result += '*' * row_length
+            if i < rows - 1:
+                result += '\n'
+        return result
